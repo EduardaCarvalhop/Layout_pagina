@@ -1,0 +1,64 @@
+html.body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+main{
+    display: grid;
+    gap: 2em; /* substitui grid-gap (mais moderno) */
+    background-color: darkgray;
+    padding: 1em;
+    box-sizing: border-box;
+    width: 80%;
+    min-height: 80vh;
+    margin: 0 auto;
+}
+
+article{grid-area: texto;}
+nav{grid-area: menu;}
+aside{grid-area: links;}
+
+article, nav, aside, footer, header{
+    background-color: aquamarine;
+}
+
+header, footer{
+    width: 80%;
+    height: 10vh;
+    margin: 0 auto;
+    text-align: center;
+}
+/*
+nav{
+    max-width: 20%;
+}
+article, aside{
+    min-height: 80%;
+}
+*/
+aside{
+    min-width: 20vw;
+}
+main{
+    grid-template-areas: 'menu menu menu menu menu menu'
+                         'texto texto texto texto links links'
+                         'texto texto texto texto links links'
+                         'texto texto texto texto links links';
+}
+@media (max-height: 560px) {
+    main{
+        grid-template-areas:'menu menu menu menu menu menu'
+                            'texto texto texto texto links links'
+                            'texto texto texto texto links links'
+                            'texto texto texto texto links links';
+        
+    }
+}
+
+aside, div{
+    display: inline;
+}
+
+
+                          
